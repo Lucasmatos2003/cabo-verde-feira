@@ -50,11 +50,6 @@ function App() {
                 <p>{item.culturalMeaning}</p>
               </div>
 
-              <div className="card-detail">
-                <strong>{t.labels.fairExplanation}</strong>
-                <p>{item.fairExplanation}</p>
-              </div>
-
               <span>
                 <strong>{t.labels.curiosity}: </strong>
                 {item.curiosity}
@@ -63,6 +58,35 @@ function App() {
           </div>
         ))}
       </div>
+    );
+  }
+
+  function renderWorldCupPage() {
+    return (
+      <section className="section">
+        <h2>{t.worldCup.title}</h2>
+        <p>{t.worldCup.intro}</p>
+
+        <div className="card-detail">
+          <strong>{t.worldCup.historicTitle}</strong>
+          <p>{t.worldCup.historicText}</p>
+        </div>
+
+        <div className="card-detail">
+          <strong>{t.worldCup.groupTitle}</strong>
+          <p>{t.worldCup.groupText}</p>
+        </div>
+
+        <div className="card-detail">
+          <strong>{t.worldCup.meaningTitle}</strong>
+          <p>{t.worldCup.meaningText}</p>
+        </div>
+
+        <span>
+          <strong>{t.worldCup.curiosityTitle}: </strong>
+          {t.worldCup.curiosityText}
+        </span>
+      </section>
     );
   }
 
@@ -94,6 +118,10 @@ function App() {
           <p>{t.about.text3}</p>
         </section>
       );
+    }
+
+    if (page === "worldCup") {
+      return renderWorldCupPage();
     }
 
     if (page === "clothes") {
@@ -170,6 +198,7 @@ function App() {
         <nav>
           {menuButton("home", t.menu.home)}
           {menuButton("about", t.menu.about)}
+          {menuButton("worldCup", t.menu.worldCup)}
           {menuButton("clothes", t.menu.clothes)}
           {menuButton("objects", t.menu.objects)}
           {menuButton("crafts", t.menu.crafts)}
